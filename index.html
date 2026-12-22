@@ -3,466 +3,531 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Taimoor Cyber Lab - Free Cybersecurity Learning and Defensive Security Tools">
-<title>Taimoor Cyber Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<title>Taimoor Cyber Lab V3.0</title>
 <style>
-:root {
-  --bg:#080d12;
-  --panel:#101a22;
-  --panel2:#14232b;
-  --green:#00f5a0;
-  --text:#e8f5ef;
-  --muted:#91a69e;
-  --border:#203b37;
-  --red:#ff647c;
-  --yellow:#ffd166;
+:root{
+--bg:#080d12;--panel:#101a22;--panel2:#14232b;
+--green:#00f5a0;--text:#e8f5ef;--muted:#91a69e;
+--border:#203b37;--red:#ff647c;--yellow:#ffd166;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;line-height:1.6;
-}
-header{
-  padding:24px 18px;text-align:center;
-  background:linear-gradient(135deg,#071b19,#101a22);
-  border-bottom:1px solid var(--border);
-}
-.logo{font-size:28px;font-weight:800;color:var(--green)}
-header p{color:var(--muted);margin:5px 0}
-nav{
-  display:flex;gap:8px;overflow-x:auto;padding:12px;
-  background:#0c141a;position:sticky;top:0;z-index:5;
-  border-bottom:1px solid var(--border);
-}
-nav button{
-  white-space:nowrap;background:var(--panel);color:var(--text);
-  border:1px solid var(--border);padding:10px 15px;
-  border-radius:8px;cursor:pointer;
-}
-nav button.active,nav button:hover{
-  background:var(--green);color:#06120d;
-}
-main{max-width:1100px;margin:auto;padding:20px}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;line-height:1.6}
+header{text-align:center;padding:25px 15px;
+background:linear-gradient(135deg,#071b19,#101a22);
+border-bottom:1px solid var(--border)}
+.logo{font-size:27px;font-weight:900;color:var(--green)}
+header p{color:var(--muted);margin:5px}
+nav{display:flex;overflow-x:auto;gap:8px;padding:12px;
+background:#0c141a;position:sticky;top:0;z-index:5;
+border-bottom:1px solid var(--border)}
+nav button{white-space:nowrap;background:var(--panel);
+color:var(--text);border:1px solid var(--border);
+padding:10px 14px;border-radius:8px;cursor:pointer}
+nav button.active,nav button:hover{background:var(--green);color:#06120d}
+main{max-width:1100px;margin:auto;padding:18px}
 section{display:none}
 section.active{display:block}
-h1,h2,h3{line-height:1.3}
 h2{color:var(--green)}
-.hero{
-  padding:28px 20px;border:1px solid var(--border);
-  border-radius:15px;background:linear-gradient(135deg,#102820,#101a22);
-  margin-bottom:20px;
-}
-.hero h1{font-size:32px;margin:0;color:var(--green)}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
-}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  padding:18px;border-radius:12px;margin-bottom:14px;
-}
-.card h3{color:var(--green);margin-top:0}
-input,textarea,select{
-  width:100%;padding:12px;margin:7px 0 12px;
-  background:#071016;color:var(--text);
-  border:1px solid var(--border);border-radius:7px;font-size:15px;
-}
-textarea{min-height:110px;resize:vertical}
-button.action{
-  padding:11px 16px;background:var(--green);color:#06120d;
-  border:0;border-radius:7px;font-weight:bold;cursor:pointer;
-}
-button.action:hover{filter:brightness(.9)}
-.result{
-  background:#071016;padding:13px;border-radius:8px;
-  border-left:3px solid var(--green);margin-top:12px;
-  overflow-wrap:anywhere;
-}
+h3{color:var(--green)}
+.hero{padding:27px 20px;border:1px solid var(--border);
+border-radius:15px;background:linear-gradient(135deg,#102820,#101a22);
+margin-bottom:20px}
+.hero h1{color:var(--green);font-size:30px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);
+padding:17px;border-radius:12px;margin-bottom:14px;min-width:0}
+.card h3{margin-top:0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;
+background:#071016;color:var(--text);border:1px solid var(--border);
+border-radius:7px;font-size:15px}
+textarea{min-height:100px}
+button.action,.linkbtn{display:inline-block;padding:11px 15px;
+background:var(--green);color:#06120d;border:0;border-radius:7px;
+font-weight:bold;cursor:pointer;text-decoration:none;margin:3px 0}
+button.action:hover,.linkbtn:hover{filter:brightness(.85)}
+.result{background:#071016;padding:13px;border-radius:8px;
+border-left:3px solid var(--green);margin-top:12px;overflow-wrap:anywhere}
 .muted{color:var(--muted)}
 .good{color:var(--green)}
 .bad{color:var(--red)}
 .warn{color:var(--yellow)}
-.tag{
-  display:inline-block;padding:4px 9px;border-radius:20px;
-  background:#15372c;color:var(--green);font-size:12px;
-}
-footer{
-  text-align:center;color:var(--muted);padding:25px;
-  border-top:1px solid var(--border);margin-top:30px;
-}
-ul{padding-left:22px}
-li{margin:7px 0}
-.progress{
-  height:9px;background:#26332e;border-radius:10px;overflow:hidden;
-}
-.progress span{display:block;height:100%;background:var(--green);width:0}
+.tag{display:inline-block;background:#15372c;color:var(--green);
+padding:4px 9px;border-radius:20px;font-size:12px}
+.terminal{background:#020604;border:1px solid #164b36;
+padding:15px;border-radius:9px;font-family:monospace;
+min-height:170px;white-space:pre-wrap;overflow-wrap:anywhere;color:#00f5a0}
+.terminal input{font-family:monospace}
+a{color:var(--green)}
+footer{text-align:center;padding:25px;color:var(--muted);
+border-top:1px solid var(--border);margin-top:25px}
+label{cursor:pointer}
+small{color:var(--muted)}
 @media(max-width:600px){
-  .logo{font-size:23px}
-  main{padding:14px}
-  .hero h1{font-size:25px}
+.logo{font-size:22px}main{padding:12px}.hero h1{font-size:24px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">🛡 TAIMOOR CYBER LAB</div>
-  <p>Learn Cybersecurity • Protect Your Digital World</p>
-  <span class="tag">FREE EDUCATIONAL SECURITY LAB</span>
+<div class="logo">🛡 TAIMOOR CYBER LAB</div>
+<p>Cybersecurity Learning & Defensive Security Platform</p>
+<span class="tag">VERSION 3.0 • FREE EDUCATIONAL LAB</span>
 </header>
 
 <nav>
-  <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('tools',this)">Security Tools</button>
-  <button onclick="showPage('network',this)">Network Lab</button>
-  <button onclick="showPage('learning',this)">Learning</button>
-  <button onclick="showPage('about',this)">About</button>
+<button class="active" onclick="page('home',this)">Home</button>
+<button onclick="page('ip',this)">IP Lookup</button>
+<button onclick="page('kali',this)">Kali Tools</button>
+<button onclick="page('terminal',this)">Terminal</button>
+<button onclick="page('security',this)">Security Lab</button>
+<button onclick="page('learning',this)">Learning</button>
+<button onclick="page('about',this)">About</button>
 </nav>
 
 <main>
 
 <section id="home" class="active">
-  <div class="hero">
-    <h1>Welcome to Taimoor Cyber Lab</h1>
-    <p>Explore cybersecurity, learn digital safety and practise defensive security through interactive educational tools.</p>
-    <button class="action" onclick="showPage('tools',document.querySelectorAll('nav button')[1])">Explore Security Tools</button>
-  </div>
-  <h2>Our Cybersecurity Features</h2>
-  <div class="grid">
-    <div class="card"><h3>🔐 Password Security</h3><p>Evaluate password strength locally.</p></div>
-    <div class="card"><h3>🚨 Incident Response</h3><p>Learn what to do during a security incident.</p></div>
-    <div class="card"><h3>🎯 Cyber Quiz</h3><p>Test your cybersecurity knowledge.</p></div>
-    <div class="card"><h3>🌐 Network Lab</h3><p>Understand basic network concepts.</p></div>
-    <div class="card"><h3>🎣 Phishing Awareness</h3><p>Learn to recognise suspicious messages.</p></div>
-    <div class="card"><h3>🔒 Privacy Protection</h3><p>Improve your online privacy habits.</p></div>
-  </div>
-  <div class="card">
-    <h3>Our Mission</h3>
-    <p>To make cybersecurity education accessible to everyone through free, simple and safe browser-based learning tools.</p>
-  </div>
+<div class="hero">
+<h1>Welcome to Taimoor Cyber Lab</h1>
+<p>Explore cybersecurity, learn Linux, understand IP networking and improve your digital security skills.</p>
+<button class="action" onclick="page('ip',document.querySelectorAll('nav button')[1])">Explore IP Lookup</button>
+</div>
+<h2>Cybersecurity Dashboard</h2>
+<div class="grid">
+<div class="card"><h3>🌍 IP Lookup</h3><p>Learn about public IP addresses and approximate geolocation.</p></div>
+<div class="card"><h3>🐉 Kali Tools</h3><p>Explore popular security testing and analysis tools.</p></div>
+<div class="card"><h3>💻 Linux Terminal</h3><p>Practise basic Linux commands in a safe simulator.</p></div>
+<div class="card"><h3>🔐 Password Security</h3><p>Evaluate sample password strength.</p></div>
+<div class="card"><h3>🎣 Phishing Awareness</h3><p>Identify common phishing warning signs.</p></div>
+<div class="card"><h3>🧱 Firewall Lab</h3><p>Understand fictional firewall rules.</p></div>
+</div>
+<div class="card">
+<h3>🕒 Local Digital Clock</h3>
+<div id="clock" class="good"></div>
+</div>
+<div class="card">
+<h3>Our Mission</h3>
+<p>Making defensive cybersecurity education accessible through free browser-based learning tools.</p>
+</div>
 </section>
 
-<section id="tools">
-  <h2>Cybersecurity Tools</h2>
-  <p class="muted">These tools run locally in your browser. They are educational checks, not professional security audits.</p>
-
-  <div class="card">
-    <h3>1. Password Strength Checker</h3>
-    <label for="password">Enter a sample password</label>
-    <input id="password" type="password" placeholder="Enter password">
-    <button class="action" onclick="checkPassword()">Check Password</button>
-    <div id="passwordResult" class="result">Your result will appear here.</div>
-    <p class="muted">Do not enter a password that you currently use on a real account.</p>
-  </div>
-
-  <div class="card">
-    <h3>2. Incident Response Guide</h3>
-    <p>Choose the type of incident to see recommended defensive steps.</p>
-    <select id="incident">
-      <option value="account">Account compromised</option>
-      <option value="phishing">Suspicious email or message</option>
-      <option value="malware">Possible malware infection</option>
-      <option value="data">Possible data exposure</option>
-    </select>
-    <button class="action" onclick="incidentGuide()">Show Response Plan</button>
-    <div id="incidentResult" class="result">Select an incident above.</div>
-  </div>
-
-  <div class="card">
-    <h3>3. Cybersecurity Knowledge Quiz</h3>
-    <p id="question">What does 2FA mean?</p>
-    <div id="answers"></div>
-    <div id="quizResult" class="result">Choose an answer to begin.</div>
-    <button class="action" onclick="nextQuestion()">Next Question</button>
-  </div>
-
-  <div class="card">
-    <h3>4. Simulated Network Lab</h3>
-    <p>Learn how common network components work. This is a fictional simulation, not a real network scanner.</p>
-    <select id="networkType">
-      <option value="router">Router</option>
-      <option value="firewall">Firewall</option>
-      <option value="dns">DNS</option>
-      <option value="https">HTTPS</option>
-    </select>
-    <button class="action" onclick="networkLesson()">Run Simulation</button>
-    <div id="networkResult" class="result">Select a component to learn about it.</div>
-  </div>
-
-  <div class="card">
-    <h3>5. Phishing Awareness Analyzer</h3>
-    <p>Paste a suspicious message to identify possible warning signs.</p>
-    <textarea id="phishingText" placeholder="Paste a sample message here..."></textarea>
-    <button class="action" onclick="checkPhishing()">Analyze Message</button>
-    <div id="phishingResult" class="result">Analysis will appear here.</div>
-  </div>
-
-  <div class="card">
-    <h3>6. Website URL Safety Check</h3>
-    <input id="urlInput" placeholder="https://example.com">
-    <button class="action" onclick="checkURL()">Check URL Format</button>
-    <div id="urlResult" class="result">Enter a URL to inspect its format.</div>
-    <p class="muted">This checks URL formatting and HTTPS usage only. It does not verify whether a website is safe.</p>
-  </div>
-
-  <div class="card">
-    <h3>7. Two-Factor Authentication Guide</h3>
-    <p>Two-factor authentication (2FA) adds another verification step to your account.</p>
-    <ul>
-      <li>Use an authenticator app where possible.</li>
-      <li>Keep recovery codes in a secure location.</li>
-      <li>Never share login verification codes.</li>
-      <li>Review trusted devices and active sessions.</li>
-    </ul>
-    <div class="result"><span class="good">Recommendation:</span> Enable 2FA on your important accounts.</div>
-  </div>
-
-  <div class="card">
-    <h3>8. Security Log Analyzer</h3>
-    <p>Paste sample log text to count common security-related keywords.</p>
-    <textarea id="logText" placeholder="Paste sample log text..."></textarea>
-    <button class="action" onclick="analyzeLogs()">Analyze Logs</button>
-    <div id="logResult" class="result">Log analysis will appear here.</div>
-  </div>
-
-  <div class="card">
-    <h3>9. Privacy Protection Checklist</h3>
-    <p>Tick the steps you have completed.</p>
-    <label><input type="checkbox" class="privacyCheck"> I use unique passwords.</label><br>
-    <label><input type="checkbox" class="privacyCheck"> I enable 2FA.</label><br>
-    <label><input type="checkbox" class="privacyCheck"> I review app permissions.</label><br>
-    <label><input type="checkbox" class="privacyCheck"> I update my devices.</label><br>
-    <label><input type="checkbox" class="privacyCheck"> I avoid suspicious links.</label><br>
-    <button class="action" onclick="privacyScore()">Calculate Progress</button>
-    <div class="progress" style="margin-top:15px"><span id="privacyBar"></span></div>
-    <div id="privacyResult" class="result">Your checklist progress will appear here.</div>
-  </div>
-
-  <div class="card">
-    <h3>10. Firewall Threat Simulation</h3>
-    <p>Choose a fictional traffic example and learn how a firewall rule might respond.</p>
-    <select id="traffic">
-      <option value="trusted">Trusted connection</option>
-      <option value="unknown">Unknown connection</option>
-      <option value="blocked">Known blocked source</option>
-    </select>
-    <button class="action" onclick="firewallSim()">Run Simulation</button>
-    <div id="firewallResult" class="result">Simulation result will appear here.</div>
-  </div>
+<section id="ip">
+<h2>🌍 IP Address Lookup</h2>
+<div class="card">
+<h3>Find Your Public IP Information</h3>
+<p class="muted">This checks the public IP address visible to the lookup service.</p>
+<button class="action" onclick="lookupIP('')">Find My Public IP</button>
+</div>
+<div class="card">
+<h3>Lookup an IP Address</h3>
+<input id="ipInput" placeholder="Example: 8.8.8.8">
+<button class="action" onclick="lookupIP(document.getElementById('ipInput').value.trim())">Lookup IP</button>
+<div id="ipResult" class="result">IP lookup results will appear here.</div>
+</div>
+<div class="card">
+<h3>Understanding IP Location</h3>
+<ul>
+<li>Country and city estimates may be available.</li>
+<li>ISP means Internet Service Provider.</li>
+<li>Coordinates are approximate network location data.</li>
+<li>VPNs and proxies may change the displayed location.</li>
+</ul>
+<p class="warn">IP lookup cannot reveal someone's exact home address or reliably identify an individual.</p>
+<p class="muted">Lookup uses the external ipwho.is service. Internet access and its usage limits apply. Your lookup request is sent to that service.</p>
+</div>
 </section>
 
-<section id="network">
-  <h2>Network Learning Lab</h2>
-  <div class="card">
-    <h3>What is a Computer Network?</h3>
-    <p>A computer network connects devices so they can exchange information and share resources.</p>
-  </div>
-  <div class="grid">
-    <div class="card"><h3>Router</h3><p>Connects different networks and forwards data between them.</p></div>
-    <div class="card"><h3>Firewall</h3><p>Applies security rules to incoming and outgoing network traffic.</p></div>
-    <div class="card"><h3>DNS</h3><p>Helps translate domain names into IP addresses.</p></div>
-    <div class="card"><h3>HTTPS</h3><p>Protects data in transit using encrypted communication.</p></div>
-    <div class="card"><h3>IP Address</h3><p>A network address used to identify a device or interface.</p></div>
-    <div class="card"><h3>VPN</h3><p>Creates an encrypted tunnel between a device and a VPN server.</p></div>
-  </div>
+<section id="kali">
+<h2>🐉 Kali Linux Tools Center</h2>
+<p class="muted">Explore security tools and their official learning resources. These links do not install or execute tools on your phone.</p>
+<div class="grid">
+<div class="card">
+<h3>Nmap</h3>
+<p>Network discovery and authorised port auditing.</p>
+<a class="linkbtn" href="https://nmap.org/" target="_blank" rel="noopener">Official Website ↗</a>
+</div>
+<div class="card">
+<h3>Wireshark</h3>
+<p>Learn to inspect and analyse network traffic.</p>
+<a class="linkbtn" href="https://www.wireshark.org/" target="_blank" rel="noopener">Official Website ↗</a>
+</div>
+<div class="card">
+<h3>OWASP ZAP</h3>
+<p>Web application security testing in authorised environments.</p>
+<a class="linkbtn" href="https://www.zaproxy.org/" target="_blank" rel="noopener">Official Website ↗</a>
+</div>
+<div class="card">
+<h3>Burp Suite Community</h3>
+<p>Learn web request inspection and manual security testing.</p>
+<a class="linkbtn" href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener">Free Edition ↗</a>
+</div>
+<div class="card">
+<h3>John the Ripper</h3>
+<p>Password auditing and password security education.</p>
+<a class="linkbtn" href="https://www.openwall.com/john/" target="_blank" rel="noopener">Official Website ↗</a>
+</div>
+<div class="card">
+<h3>Metasploit Framework</h3>
+<p>Learn about authorised penetration testing and security research.</p>
+<a class="linkbtn" href="https://www.metasploit.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</div>
+<div class="card">
+<h3>Aircrack-ng</h3>
+<p>Wireless network security auditing in permitted lab environments.</p>
+<a class="linkbtn" href="https://www.aircrack-ng.org/" target="_blank" rel="noopener">Official Website ↗</a>
+</div>
+<div class="card">
+<h3>Kali Linux</h3>
+<p>Explore the Linux distribution designed for security professionals.</p>
+<a class="linkbtn" href="https://www.kali.org/" target="_blank" rel="noopener">Kali Linux ↗</a>
+</div>
+</div>
+<div class="card">
+<h3>Important</h3>
+<p>Some tools are free and open source, while others have different editions or licence terms. Check each official website for current availability.</p>
+<p class="warn">Only test networks and systems that you own or have explicit permission to assess.</p>
+</div>
+</section>
+
+<section id="terminal">
+<h2>💻 Linux Terminal Simulator</h2>
+<div class="card">
+<p>This is a browser-based educational simulator. It does not connect to your phone's operating system or run real shell commands.</p>
+<div id="terminalOutput" class="terminal">TAIMOOR CYBER LAB TERMINAL
+Educational simulation started.
+
+Type help to see available commands.</div>
+<input id="terminalInput" placeholder="Enter a command, e.g. help" onkeydown="if(event.key==='Enter')runTerminal()">
+<button class="action" onclick="runTerminal()">Run Command</button>
+<button class="action" onclick="clearTerminal()">Clear</button>
+</div>
+<div class="card">
+<h3>Available Commands</h3>
+<p><code>help</code> • <code>pwd</code> • <code>whoami</code> • <code>ls</code> • <code>date</code> • <code>about</code></p>
+</div>
+</section>
+
+<section id="security">
+<h2>🔐 Security Lab</h2>
+
+<div class="card">
+<h3>1. Password Strength Checker</h3>
+<input id="password" type="password" placeholder="Enter a sample password">
+<button class="action" onclick="passwordCheck()">Check Strength</button>
+<div id="passwordResult" class="result">Result appears here.</div>
+<p class="muted">Never enter a real account password. This is a simple local estimate.</p>
+</div>
+
+<div class="card">
+<h3>2. Phishing Awareness Analyzer</h3>
+<textarea id="phishingText" placeholder="Paste a sample suspicious message..."></textarea>
+<button class="action" onclick="phishingCheck()">Analyze Message</button>
+<div id="phishingResult" class="result">Result appears here.</div>
+</div>
+
+<div class="card">
+<h3>3. Website URL Format Checker</h3>
+<input id="urlInput" placeholder="https://example.com">
+<button class="action" onclick="urlCheck()">Check URL</button>
+<div id="urlResult" class="result">Result appears here.</div>
+<p class="muted">This does not scan websites for vulnerabilities or confirm trustworthiness.</p>
+</div>
+
+<div class="card">
+<h3>4. Security Log Keyword Analyzer</h3>
+<textarea id="logText" placeholder="Paste sample log text..."></textarea>
+<button class="action" onclick="logCheck()">Analyze Logs</button>
+<div id="logResult" class="result">Result appears here.</div>
+</div>
+
+<div class="card">
+<h3>5. Firewall Simulation</h3>
+<select id="firewallChoice">
+<option value="trusted">Trusted sample traffic</option>
+<option value="unknown">Unknown sample traffic</option>
+<option value="blocked">Blocked sample source</option>
+</select>
+<button class="action" onclick="firewallCheck()">Run Simulation</button>
+<div id="firewallResult" class="result">Result appears here.</div>
+</div>
+
+<div class="card">
+<h3>6. Incident Response Guide</h3>
+<select id="incidentChoice">
+<option value="account">Compromised account</option>
+<option value="phishing">Suspicious message</option>
+<option value="malware">Possible malware</option>
+<option value="data">Possible data exposure</option>
+</select>
+<button class="action" onclick="incidentCheck()">Show Response Steps</button>
+<div id="incidentResult" class="result">Select an incident.</div>
+</div>
+
+<div class="card">
+<h3>7. Cybersecurity Quiz</h3>
+<p id="quizQuestion"></p>
+<div id="quizAnswers"></div>
+<div id="quizResult" class="result">Choose your answer.</div>
+<button class="action" onclick="nextQuiz()">Next Question</button>
+</div>
+
+<div class="card">
+<h3>8. Privacy Checklist</h3>
+<label><input type="checkbox" class="privacy"> Unique passwords</label><br>
+<label><input type="checkbox" class="privacy"> Two-factor authentication</label><br>
+<label><input type="checkbox" class="privacy"> Device updates</label><br>
+<label><input type="checkbox" class="privacy"> App permissions reviewed</label><br>
+<label><input type="checkbox" class="privacy"> Suspicious links avoided</label><br>
+<button class="action" onclick="privacyCheck()">Check Progress</button>
+<div id="privacyResult" class="result">Your progress appears here.</div>
+</div>
 </section>
 
 <section id="learning">
-  <h2>Cybersecurity Learning Center</h2>
-  <div class="card">
-    <h3>Beginner Roadmap</h3>
-    <ol>
-      <li>Learn computer and operating system basics.</li>
-      <li>Understand networking fundamentals.</li>
-      <li>Study passwords and authentication.</li>
-      <li>Learn malware and phishing awareness.</li>
-      <li>Understand encryption and privacy.</li>
-      <li>Practise defensive security in authorised labs.</li>
-    </ol>
-  </div>
-  <div class="card">
-    <h3>Important Security Terms</h3>
-    <p><b>Malware:</b> Software designed to cause harm or perform unwanted actions.</p>
-    <p><b>Phishing:</b> Deceptive messages intended to steal information.</p>
-    <p><b>Encryption:</b> Transforming information so it cannot be easily read without the right key.</p>
-    <p><b>Authentication:</b> Verifying the identity of a user or device.</p>
-    <p><b>Vulnerability:</b> A weakness that could be exploited.</p>
-    <p><b>Patch:</b> An update that fixes bugs or security weaknesses.</p>
-  </div>
-  <div class="card">
-    <h3>Safety Rules</h3>
-    <ul>
-      <li>Only test systems you own or have permission to assess.</li>
-      <li>Never steal credentials or personal information.</li>
-      <li>Do not access someone else's accounts or devices.</li>
-      <li>Use legal training labs for practical exercises.</li>
-    </ul>
-  </div>
+<h2>📚 Cybersecurity Learning Center</h2>
+<div class="grid">
+<div class="card">
+<h3>Linux Basics</h3>
+<p>Learn directories, files, permissions and command-line fundamentals.</p>
+</div>
+<div class="card">
+<h3>Networking</h3>
+<p>Understand IP addresses, DNS, routers, ports and protocols.</p>
+</div>
+<div class="card">
+<h3>Web Security</h3>
+<p>Study authentication, input validation and common web security risks.</p>
+</div>
+<div class="card">
+<h3>Digital Privacy</h3>
+<p>Learn account protection, encryption and safe browsing practices.</p>
+</div>
+</div>
+<div class="card">
+<h3>Beginner Roadmap</h3>
+<ol>
+<li>Computer and operating system fundamentals.</li>
+<li>Linux commands and file permissions.</li>
+<li>Networking and TCP/IP basics.</li>
+<li>Web application fundamentals.</li>
+<li>Cybersecurity and defensive monitoring.</li>
+<li>Practise only in authorised training labs.</li>
+</ol>
+</div>
 </section>
 
 <section id="about">
-  <h2>About Taimoor Cyber Lab</h2>
-  <div class="card">
-    <h3>Our Purpose</h3>
-    <p>Taimoor Cyber Lab is a free educational project focused on cybersecurity awareness, digital privacy and defensive security.</p>
-    <p><b>Project:</b> Taimoor Cyber Lab</p>
-    <p><b>Version:</b> 2.0</p>
-    <p><b>Platform:</b> Browser-based website</p>
-    <p><b>Cost:</b> Free</p>
-    <p><b>Language:</b> English</p>
-  </div>
-  <div class="card">
-    <h3>Disclaimer</h3>
-    <p>All tools on this website are educational demonstrations. They do not perform professional penetration testing, real-time threat detection, malware scanning, server-side log analysis or live website vulnerability scanning.</p>
-  </div>
+<h2>About Taimoor Cyber Lab</h2>
+<div class="card">
+<h3>Project Information</h3>
+<p><b>Project:</b> Taimoor Cyber Lab</p>
+<p><b>Version:</b> 3.0</p>
+<p><b>Language:</b> English</p>
+<p><b>Platform:</b> Responsive browser-based website</p>
+<p><b>Cost:</b> Free educational website</p>
+</div>
+<div class="card">
+<h3>Privacy and Disclaimer</h3>
+<p>Most educational demonstrations run locally in your browser. The IP lookup sends a request to an external geolocation provider. This website does not perform real penetration testing, malware detection or unrestricted network scanning.</p>
+<p>Use security knowledge responsibly and only on systems you are authorised to test.</p>
+</div>
 </section>
 
 </main>
 
 <footer>
-  <p>© 2026 Taimoor Cyber Lab</p>
-  <p>Learn Smart. Stay Secure. Protect Your Digital World.</p>
+<p>© 2026 TAIMOOR CYBER LAB</p>
+<p>Learn Smart • Stay Secure • Protect Your Digital World</p>
 </footer>
 
 <script>
-function showPage(id,btn){
-  document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  window.scrollTo(0,0);
+function page(id,btn){
+document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
+window.scrollTo(0,0);
 }
 
-function checkPassword(){
-  const p=document.getElementById('password').value;
-  const out=document.getElementById('passwordResult');
-  if(!p){out.textContent='Please enter a sample password.';return;}
-  let score=0;
-  if(p.length>=12)score++;
-  if(/[a-z]/.test(p))score++;
-  if(/[A-Z]/.test(p))score++;
-  if(/[0-9]/.test(p))score++;
-  if(/[^A-Za-z0-9]/.test(p))score++;
-  const levels=['Very Weak','Weak','Fair','Good','Strong','Very Strong'];
-  out.innerHTML='<b>Password assessment: '+levels[score]+'</b><br>Length: '+p.length+' characters<br>Criteria met: '+score+'/5<br><span class="muted">This is a simple local estimate, not a guarantee of security.</span>';
+function clockUpdate(){
+document.getElementById('clock').textContent=new Date().toLocaleString();
+}
+clockUpdate();setInterval(clockUpdate,1000);
+
+async function lookupIP(ip){
+const out=document.getElementById('ipResult');
+out.textContent='Looking up IP information...';
+try{
+const clean=ip.trim();
+if(clean && !/^[0-9a-fA-F:.]+$/.test(clean)){
+out.textContent='Enter a valid-looking IPv4 or IPv6 address.';
+return;
+}
+const endpoint='https://ipwho.is/'+(clean?encodeURIComponent(clean):'');
+const response=await fetch(endpoint);
+if(!response.ok)throw new Error('Lookup service unavailable');
+const data=await response.json();
+if(!data.success)throw new Error(data.message||'Lookup failed');
+out.innerHTML=
+'<b class="good">IP lookup result</b><br>'+
+'IP: '+safe(data.ip)+'<br>'+
+'Country: '+safe(data.country)+'<br>'+
+'Region: '+safe(data.region)+'<br>'+
+'City: '+safe(data.city)+'<br>'+
+'ISP: '+safe(data.connection?.isp)+'<br>'+
+'Organisation: '+safe(data.connection?.org)+'<br>'+
+'Latitude: '+safe(data.latitude)+'<br>'+
+'Longitude: '+safe(data.longitude)+'<br>'+
+'Timezone: '+safe(data.timezone?.id)+
+'<br><small>Location is approximate and may be affected by VPN or ISP routing.</small>';
+}catch(e){
+out.textContent='Could not retrieve IP information. Check your internet connection or try again later. '+e.message;
+}
+}
+function safe(v){
+return String(v??'Not available').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function incidentGuide(){
-  const plans={
-    account:['Change the password from a trusted device.','Secure the recovery email and phone number.','Enable two-factor authentication.','Sign out unknown sessions.','Contact the service provider if access is lost.'],
-    phishing:['Do not click links or open attachments.','Do not reply or share personal details.','Report the message to the relevant provider.','Delete it after reporting.'],
-    malware:['Disconnect the affected device from networks if compromise is suspected.','Avoid entering passwords on that device.','Run a trusted security scan.','Update the operating system and apps.','Seek professional help if the issue continues.'],
-    data:['Identify what information may have been exposed.','Change affected account passwords.','Enable two-factor authentication.','Notify the relevant service provider.','Monitor accounts for suspicious activity.']
-  };
-  const key=document.getElementById('incident').value;
-  document.getElementById('incidentResult').innerHTML='<b>Recommended response:</b><ol>'+plans[key].map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+function runTerminal(){
+const input=document.getElementById('terminalInput');
+const output=document.getElementById('terminalOutput');
+const cmd=input.value.trim().toLowerCase();
+if(!cmd)return;
+const commands={
+help:'Available commands: help, pwd, whoami, ls, date, about',
+pwd:'/home/student/taimoor-cyber-lab',
+whoami:'student',
+ls:'Documents  Learning  Security-Labs  Notes',
+date:new Date().toString(),
+about:'Taimoor Cyber Lab educational Linux terminal simulator. No real shell access.'
+};
+output.textContent+='\nstudent@cyberlab:~$ '+cmd+'\n'+(commands[cmd]||'Command not available in this educational simulator.')+'\n';
+input.value='';
+output.scrollTop=output.scrollHeight;
+}
+function clearTerminal(){
+document.getElementById('terminalOutput').textContent='Terminal cleared. Type help to begin.';
+}
+
+function passwordCheck(){
+const p=document.getElementById('password').value;
+const out=document.getElementById('passwordResult');
+if(!p){out.textContent='Enter a sample password first.';return;}
+let s=0;
+if(p.length>=12)s++;
+if(/[a-z]/.test(p))s++;
+if(/[A-Z]/.test(p))s++;
+if(/[0-9]/.test(p))s++;
+if(/[^A-Za-z0-9]/.test(p))s++;
+const labels=['Very weak','Weak','Fair','Good','Strong','Very strong'];
+out.textContent=labels[s]+' — '+s+'/5 basic criteria met. Avoid reused or predictable passwords.';
+}
+
+function phishingCheck(){
+const t=document.getElementById('phishingText').value.toLowerCase();
+const out=document.getElementById('phishingResult');
+if(!t.trim()){out.textContent='Paste a sample message first.';return;}
+const rules=[
+['Urgent language',/urgent|immediately|act now|right away/],
+['Credential requests',/password|otp|verification code|pin/],
+['Payment requests',/bank details|transfer money|gift card|payment/],
+['Suspicious link wording',/click here|verify account|open this link/],
+['Threatening language',/account suspended|account blocked|legal action/]
+];
+const found=rules.filter(x=>x[1].test(t)).map(x=>x[0]);
+out.innerHTML='Possible warning signs: '+found.length+'<ul>'+
+(found.length?found.map(x=>'<li>'+safe(x)+'</li>').join(''):'<li>No listed warning phrases found.</li>')+
+'</ul><small>This keyword check cannot determine whether a message is genuine.</small>';
+}
+
+function urlCheck(){
+const value=document.getElementById('urlInput').value.trim();
+const out=document.getElementById('urlResult');
+try{
+const u=new URL(value);
+if(!['http:','https:'].includes(u.protocol))throw new Error();
+out.innerHTML='Domain: '+safe(u.hostname)+'<br>Protocol: '+safe(u.protocol)+
+(u.protocol==='https:'?'<br><span class="good">HTTPS is used.</span>':'<br><span class="warn">HTTP does not encrypt the connection.</span>');
+}catch(e){out.textContent='Enter a complete URL such as https://example.com';}
+}
+
+function logCheck(){
+const t=document.getElementById('logText').value;
+const out=document.getElementById('logResult');
+if(!t.trim()){out.textContent='Paste sample logs first.';return;}
+const tests=[
+['Failed login',/failed login|login failed|authentication failure/gi],
+['Access denied',/access denied|permission denied|forbidden/gi],
+['Errors',/\berror\b/gi],
+['Warnings',/\bwarning\b/gi],
+['Timeouts',/timeout|timed out/gi]
+];
+out.innerHTML='<b>Keyword counts</b><ul>'+tests.map(([name,re])=>'<li>'+name+': '+(t.match(re)||[]).length+'</li>').join('')+'</ul><small>Keyword counts alone do not confirm an attack.</small>';
+}
+
+function firewallCheck(){
+const v=document.getElementById('firewallChoice').value;
+const messages={
+trusted:'Simulation: fictional allow rule matched. Traffic allowed.',
+unknown:'Simulation: unknown traffic requires review under a cautious policy.',
+blocked:'Simulation: fictional block rule matched. Traffic blocked.'
+};
+document.getElementById('firewallResult').textContent=messages[v];
+}
+
+function incidentCheck(){
+const plans={
+account:['Change the password using a trusted device.','Secure recovery email and phone.','Enable two-factor authentication.','Sign out unknown sessions.','Contact the provider if needed.'],
+phishing:['Do not click links or attachments.','Do not share passwords or verification codes.','Report the message.','Delete it after reporting.'],
+malware:['Disconnect a suspected compromised device from networks if appropriate.','Avoid entering passwords on it.','Use trusted security software.','Update the operating system.','Seek professional help if needed.'],
+data:['Identify what information may be exposed.','Change affected credentials.','Enable two-factor authentication.','Contact the affected provider.','Monitor relevant accounts.']
+};
+const v=document.getElementById('incidentChoice').value;
+document.getElementById('incidentResult').innerHTML='<ol>'+plans[v].map(x=>'<li>'+safe(x)+'</li>').join('')+'</ol>';
 }
 
 const questions=[
- {q:'What does 2FA mean?',a:['Two-Factor Authentication','Two File Access','Fast File Application'],c:0},
- {q:'What is phishing?',a:['A backup method','A deceptive attempt to steal information','A type of firewall'],c:1},
- {q:'What does HTTPS help protect?',a:['Data in transit','Phone battery','Screen brightness'],c:0},
- {q:'What is a strong password practice?',a:['Reuse one password everywhere','Share passwords with friends','Use unique, long passwords'],c:2},
- {q:'What does a firewall do?',a:['Filters network traffic using rules','Charges a phone','Creates documents'],c:0}
+{q:'What does 2FA mean?',a:['Two-Factor Authentication','Two File Access','Fast File Application'],c:0},
+{q:'What is phishing?',a:['A deceptive attempt to steal information','A backup method','A firewall'],c:0},
+{q:'What does DNS do?',a:['Translates domain names to IP addresses','Charges a device','Encrypts a hard drive'],c:0},
+{q:'What does a firewall do?',a:['Filters network traffic using rules','Creates images','Speeds up typing'],c:0}
 ];
-let qIndex=0,quizScore=0,answered=false;
-function renderQuestion(){
- const q=questions[qIndex];answered=false;
- document.getElementById('question').textContent=q.q;
- document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button class="action" style="margin:5px" onclick="answerQuiz('+i+')">'+a+'</button>').join('');
- document.getElementById('quizResult').textContent='Question '+(qIndex+1)+' of '+questions.length+' | Score: '+quizScore;
+let qi=0,score=0,answered=false,finished=false;
+function renderQuiz(){
+const q=questions[qi];
+answered=false;
+document.getElementById('quizQuestion').textContent=q.q;
+document.getElementById('quizAnswers').innerHTML=q.a.map((a,i)=>
+'<button class="action" onclick="answerQuiz('+i+')">'+safe(a)+'</button> ').join('');
+document.getElementById('quizResult').textContent='Question '+(qi+1)+' of '+questions.length+' | Score: '+score;
 }
 function answerQuiz(i){
- if(answered)return;
- answered=true;
- const correct=questions[qIndex].c===i;
- if(correct)quizScore++;
- document.getElementById('quizResult').innerHTML=correct?'<span class="good">Correct!</span>':'<span class="bad">Not quite. Correct answer: '+questions[qIndex].a[questions[qIndex].c]+'</span>';
+if(answered||finished)return;
+answered=true;
+if(i===questions[qi].c)score++;
+document.getElementById('quizResult').textContent=i===questions[qi].c?'Correct! Score: '+score:'Incorrect. Correct answer: '+questions[qi].a[questions[qi].c];
 }
-function nextQuestion(){
- if(!answered){document.getElementById('quizResult').textContent='Please answer this question first.';return;}
- qIndex++;
- if(qIndex>=questions.length){
-  document.getElementById('question').textContent='Quiz completed!';
-  document.getElementById('answers').innerHTML='';
-  document.getElementById('quizResult').innerHTML='<b>Your final score: '+quizScore+'/'+questions.length+'</b>';
-  qIndex=0;quizScore=0;answered=true;
- }else renderQuestion();
+function nextQuiz(){
+if(finished){qi=0;score=0;finished=false;renderQuiz();return;}
+if(!answered){document.getElementById('quizResult').textContent='Choose an answer first.';return;}
+qi++;
+if(qi>=questions.length){
+finished=true;
+document.getElementById('quizQuestion').textContent='Quiz completed!';
+document.getElementById('quizAnswers').innerHTML='';
+document.getElementById('quizResult').textContent='Final score: '+score+'/'+questions.length+'. Tap Next Question to restart.';
+}else renderQuiz();
 }
-renderQuestion();
+renderQuiz();
 
-function networkLesson(){
- const info={
- router:'A router forwards data between networks. Home routers commonly connect local devices to the internet.',
- firewall:'A firewall checks network traffic against configured security rules and may allow or block connections.',
- dns:'DNS helps devices find the IP address associated with a domain name.',
- https:'HTTPS uses encryption to protect communication between a browser and a website.'
- };
- const k=document.getElementById('networkType').value;
- document.getElementById('networkResult').textContent=info[k];
-}
-
-function checkPhishing(){
- const t=document.getElementById('phishingText').value.toLowerCase();
- const out=document.getElementById('phishingResult');
- if(!t.trim()){out.textContent='Please paste a sample message.';return;}
- const checks=[
- ['urgent language',/urgent|immediately|act now|within 24 hours/],
- ['password or code request',/password|verification code|otp|pin/],
- ['money or payment request',/payment|transfer money|bank details|gift card/],
- ['suspicious link wording',/click here|open this link|verify your account/],
- ['threatening language',/suspended|blocked|closed|legal action/]
- ];
- const found=checks.filter(x=>x[1].test(t)).map(x=>x[0]);
- out.innerHTML='<b>Potential warning signs found: '+found.length+'</b><ul>'+(found.length?found.map(x=>'<li>'+x+'</li>').join(''):'<li>No common warning phrases detected.</li>')+'</ul><span class="warn">This is a basic keyword check. It cannot confirm whether a message is genuine or fraudulent.</span>';
-}
-
-function checkURL(){
- const raw=document.getElementById('urlInput').value.trim();
- const out=document.getElementById('urlResult');
- try{
-  const u=new URL(raw);
-  if(!['http:','https:'].includes(u.protocol)){out.textContent='Unsupported URL scheme.';return;}
-  out.innerHTML='<b>Valid URL format</b><br>Domain: '+u.hostname+'<br>Protocol: '+u.protocol+'<br>'+(u.protocol==='https:'?'<span class="good">Uses HTTPS.</span>':'<span class="warn">Uses HTTP, which does not encrypt the connection.</span>')+'<br><span class="muted">A valid URL or HTTPS does not mean the website is trustworthy.</span>';
- }catch(e){out.textContent='Please enter a complete valid URL, such as https://example.com';}
-}
-
-function analyzeLogs(){
- const t=document.getElementById('logText').value;
- const out=document.getElementById('logResult');
- if(!t.trim()){out.textContent='Please paste sample log text.';return;}
- const patterns=[
- ['Failed login',/failed login|login failed|authentication failure/gi],
- ['Access denied',/access denied|permission denied|forbidden/gi],
- ['Error',/\berror\b/gi],
- ['Warning',/\bwarning\b/gi],
- ['Timeout',/timeout|timed out/gi]
- ];
- let html='<b>Keyword counts:</b><ul>';
- patterns.forEach(([name,re])=>{
-  const m=t.match(re);
-  html+='<li>'+name+': '+(m?m.length:0)+'</li>';
- });
- out.innerHTML=html+'</ul><span class="muted">This tool counts keywords only. It does not establish that an attack occurred.</span>';
-}
-
-function privacyScore(){
- const checks=[...document.querySelectorAll('.privacyCheck')];
- const done=checks.filter(c=>c.checked).length;
- const percent=Math.round(done/checks.length*100);
- document.getElementById('privacyBar').style.width=percent+'%';
- document.getElementById('privacyResult').textContent='You completed '+done+' out of '+checks.length+' steps ('+percent+'%).';
-}
-
-function firewallSim(){
- const k=document.getElementById('traffic').value;
- const messages={
- trusted:'Simulation: The example traffic matches a fictional allow rule. Connection allowed.',
- unknown:'Simulation: The example traffic is unknown. A cautious policy would require review or additional verification.',
- blocked:'Simulation: The example matches a fictional block rule. Connection blocked.'
- };
- document.getElementById('firewallResult').textContent=messages[k];
+function privacyCheck(){
+const all=[...document.querySelectorAll('.privacy')];
+const count=all.filter(x=>x.checked).length;
+document.getElementById('privacyResult').textContent='Completed '+count+' of '+all.length+' privacy steps.';
 }
 </script>
 </body>
